@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Spectrum — Conversations in Science, Society &amp; the Natural World</title>
+  <meta name="description" content="Open Spectrum is an independent conversation journal founded and hosted by Rudranil Ghosh. Explore upcoming guests, released episodes, the studio, and long-form ideas on science and society." />
+  <meta name="theme-color" content="#F8F6F1" />
+  <link rel="canonical" href="https://openspectrum.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Open Spectrum" />
+  <meta property="og:url" content="https://openspectrum.github.io/" />
+  <meta property="og:title" content="Open Spectrum — Long-form conversations, wider perspectives" />
+  <meta property="og:description" content="Meet our upcoming guests and explore long-form conversations on science, healthcare, public life, and the natural world." />
+  <meta property="og:image" content="https://openspectrum.github.io/images/open-spectrum-social.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Open Spectrum — long-form conversations in science, medicine, and lived thought." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Open Spectrum — Long-form conversations, wider perspectives" />
+  <meta name="twitter:description" content="Meet our upcoming guests and explore long-form conversations on science, healthcare, public life, and the natural world." />
+  <meta name="twitter:image" content="https://openspectrum.github.io/images/open-spectrum-social.png" />
+  <meta name="twitter:image:alt" content="Open Spectrum — long-form conversations in science, medicine, and lived thought." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Google Fonts: Newsreader, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+
+
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body class="selection:bg-[#B8422A] selection:text-white">
+
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Top 1px Scroll Progress Indicator -->
+  <div class="fixed top-0 left-0 right-0 h-[1.5px] z-50 pointer-events-none">
+    <div id="scroll-progress" class="h-full bg-accent transition-all duration-75" style="width: 0%;"></div>
+  </div>
+
+  <!-- ==========================================================================
+       MINIMALIST ARCHITECTURAL HEADER
+       ========================================================================== -->
+  <header class="sticky top-0 z-40 relative bg-primary/90 backdrop-blur-md hairline-b transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Masthead -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none" aria-label="Open Spectrum home">
+        <img src="/favicon.svg" alt="" class="h-8 w-8" />
+        <span class="font-serif text-xl sm:text-2xl tracking-tight text-primary">Open Spectrum</span>
+      </a>
+
+      <!-- Minimalist Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-secondary">
+        <a href="/guests/" class="hover:text-primary transition-colors">Guests</a>
+        <a href="/episodes/" class="hover:text-primary transition-colors">Episodes</a>
+        <a href="#gallery" class="hover:text-primary transition-colors">Gallery</a>
+        <a href="#approach" class="hover:text-primary transition-colors">Our approach</a>
+        <a href="#social" class="hover:text-primary transition-colors">Social</a>
+        <a href="#studio" class="hover:text-primary transition-colors">Studio</a>
+      </nav>
+
+      <!-- Minimalist Controls -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-navigation" class="lg:hidden p-2 text-secondary hover:text-primary" title="Open menu">
+          <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <button id="theme-toggle" aria-label="Toggle Paper or Noir Theme" title="Toggle Theme (T)" class="px-3 py-1 rounded-full border border-hairline hover:border-strong text-[11px] font-mono uppercase tracking-wider text-secondary hover:text-primary transition-colors">
+          <span id="theme-label">Paper</span>
+        </button>
+
+        <button onclick="openPitchModal('guest')" class="px-3.5 py-1 rounded-full border border-strong bg-primary hover:bg-accent hover:text-white hover:border-accent text-[11px] font-mono uppercase tracking-wider transition-all">
+          Pitch
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-navigation" class="mobile-navigation hidden lg:hidden absolute top-full left-0 right-0 bg-primary hairline-b shadow-xl" aria-label="Mobile navigation">
+      <div class="max-w-6xl mx-auto px-5 py-3 flex flex-col font-mono text-xs uppercase tracking-widest text-secondary">
+        <a href="/guests/" class="mobile-navigation-link py-3 hairline-b">Upcoming guests</a>
+        <a href="/episodes/" class="mobile-navigation-link py-3 hairline-b">Episodes</a>
+        <a href="#gallery" class="mobile-navigation-link py-3 hairline-b">Gallery</a>
+        <a href="#approach" class="mobile-navigation-link py-3 hairline-b">Our approach</a>
+        <a href="#social" class="mobile-navigation-link py-3 hairline-b">Social</a>
+        <a href="#studio" class="mobile-navigation-link py-3 hairline-b">Studio</a>
+        <a href="#about" class="mobile-navigation-link py-3">About the host</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ==========================================================================
+         HERO: EDITORIAL THESIS & SINGLE ACOUSTIC FILAMENT CANVAS
+         ========================================================================== -->
+    <section class="pt-14 pb-16 sm:pt-24 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Top Metadata Bar -->
+        <div class="reveal-up flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[9px] sm:text-[11px] font-mono uppercase tracking-[0.08em] sm:tracking-widest text-muted mb-5 sm:mb-8">
+          <span class="whitespace-nowrap">Independent journal · West Bengal</span>
+          <span class="whitespace-nowrap">বাংলা · English</span>
+        </div>
+
+        <div class="rule-draw mb-10 sm:mb-14"></div>
+
+        <!-- Editorial Headline -->
+        <div class="max-w-4xl">
+          <div class="clip-reveal">
+            <h1 class="font-serif font-light text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.04] tracking-tight text-primary">
+              Unhurried dialogues at the intersection of <span class="italic text-accent">science, society,</span> and the natural world.
+            </h1>
+          </div>
+
+          <p class="reveal-up text-base sm:text-lg text-secondary font-light leading-relaxed max-w-2xl mt-7" style="transition-delay: 120ms;">
+            Founded and hosted by <strong class="font-medium text-primary">Rudranil Ghosh</strong>, a Radiology Technologist at AIIMS Kalyani, Open Spectrum brings science, healthcare, and critical social issues into thoughtful public conversation.
+          </p>
+
+          <!-- Minimalist Hero Action Row -->
+          <div class="reveal-up flex flex-wrap items-center gap-5 mt-9" style="transition-delay: 200ms;">
+            <a href="/guests/" class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-accent text-white text-xs font-mono uppercase tracking-widest hover:opacity-90 transition-opacity">
+              Meet the Upcoming Guests →
+            </a>
+            <a href="#gallery" class="text-xs font-mono uppercase tracking-widest text-secondary hover:text-primary border-b border-hairline hover:border-strong pb-1 transition-colors">
+              Visit the Gallery ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- Single High-Precision Acoustic Filament Canvas -->
+        <div class="reveal-up mt-16 sm:mt-20" style="transition-delay: 260ms;">
+          <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-muted mb-2.5">
+            <span>Open Spectrum · Frequency 01</span>
+            <span id="canvas-freq-readout" aria-live="polite">432.0 Hz · Balanced</span>
+          </div>
+          <div id="hero-canvas-wrapper" class="relative w-full h-28 sm:h-36 hairline-t hairline-b cursor-crosshair overflow-hidden">
+            <canvas id="spectrum-canvas" class="block w-full h-full" aria-hidden="true"></canvas>
+          </div>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-center">
+            <label for="frequency-range" class="sm:col-span-4 font-mono text-[10px] uppercase tracking-widest text-muted">
+              Tune the Open Spectrum frequency
+            </label>
+            <div class="sm:col-span-8">
+              <input id="frequency-range" type="range" min="410" max="496" step="0.5" value="432" class="swiss-slider" aria-label="Tune the Open Spectrum frequency" />
+              <div class="mt-2 flex justify-between font-mono text-[10px] text-muted">
+                <span>410 Hz · First principles</span>
+                <span>496 Hz · Public reality</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         01 / UPCOMING GUESTS
+         ========================================================================== -->
+    <section id="upcoming" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up mb-10">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-accent">01 / Coming into focus</span>
+            <h2 class="font-serif font-light text-3xl sm:text-5xl mt-2 tracking-tight">Upcoming guests</h2>
+          </div>
+          <p class="max-w-2xl mt-4 text-sm sm:text-base text-secondary font-light leading-relaxed">
+            Our first conversations are taking shape. Meet the guests bringing important questions about public life and the natural world to Open Spectrum.
+          </p>
+        </div>
+
+        <div class="rule-draw"></div>
+        <div id="upcoming-guests" class="divide-y divide-[var(--border-hairline)]"></div>
+        <a href="/guests/" class="inline-block mt-6 font-mono text-[10px] uppercase tracking-widest text-accent hover:text-primary transition-colors">Browse all upcoming guests →</a>
+
+        <div class="rule-draw"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         02 / RELEASED EPISODES
+         ========================================================================== -->
+    <section id="episodes" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up mb-10">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-accent">02 / The listening room</span>
+          <h2 class="font-serif font-light text-3xl sm:text-5xl mt-2 tracking-tight">Released episodes</h2>
+          <p class="max-w-2xl mt-4 text-sm sm:text-base text-secondary font-light leading-relaxed">
+            Full conversations and episode notes will be gathered here as they are released.
+          </p>
+        </div>
+        <div id="episodes-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        <a href="/episodes/" class="inline-block mt-6 font-mono text-[10px] uppercase tracking-widest text-accent hover:text-primary transition-colors">Browse all episodes →</a>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         03 / HOW WE PREPARE
+         ========================================================================== -->
+    <section id="approach" class="py-16 sm:py-24 bg-secondary/50">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-accent">03 / How we prepare</span>
+            <h2 class="font-serif font-light text-3xl sm:text-5xl mt-2 tracking-tight">Research first. Questions with purpose.</h2>
+            <p class="mt-5 text-sm sm:text-base text-secondary font-light leading-relaxed">
+              Before recording, we review relevant research, primary documents, and expert sources. We use what we can verify to shape clear questions, and leave room to learn what we do not yet know. The prompts below are starting points, not claims that we have already completed research or recorded answers on every subject.
+            </p>
+            <p class="mt-4 text-sm text-secondary font-light leading-relaxed">
+              We stand against corruption and support public accountability. Our conversations are nonpartisan: we examine evidence, institutions, and real effects on people rather than promote a political party.
+            </p>
+          </div>
+          <div class="lg:col-span-5 lg:pl-8 lg:hairline-l">
+            <h3 class="font-mono text-[10px] uppercase tracking-widest text-muted mb-4">Fields we explore</h3>
+            <div id="editorial-fields" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="rule-draw my-10"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-7">
+            <div class="reveal-up">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-accent">Questions worth asking</span>
+              <div id="editorial-questions" class="mt-4"></div>
+            </div>
+          </div>
+          <aside class="reveal-up lg:col-span-5 lg:pl-8 lg:hairline-l">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-accent">Open Spectrum notes</span>
+            <div id="editorial-quotes" class="mt-5 space-y-7"></div>
+            <p class="mt-6 font-mono text-[9px] uppercase tracking-widest text-muted">Original lines from Open Spectrum · not guest quotations</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         04 / GALLERY
+         ========================================================================== -->
+    <section id="gallery" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up mb-10">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-accent">04 / Moments &amp; people</span>
+          <h2 class="font-serif font-light text-3xl sm:text-5xl mt-2 tracking-tight">Gallery</h2>
+          <p class="max-w-2xl mt-4 text-sm sm:text-base text-secondary font-light leading-relaxed">
+            A growing collection of moments from our conversations, studio, and community.
+          </p>
+        </div>
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         05 / FOUNDER & HOST
+         ========================================================================== -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up mb-10">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-accent">05 / The voice behind Open Spectrum</span>
+          <h2 class="font-serif font-light text-3xl sm:text-5xl mt-2 tracking-tight">Rudranil Ghosh</h2>
+          <p class="font-mono text-xs uppercase tracking-widest text-muted mt-3">Founder &amp; Host</p>
+        </div>
+        <div class="rule-draw mb-10"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="reveal-up lg:col-span-7 space-y-5 text-sm sm:text-base text-secondary font-light leading-relaxed">
+            <p>Rudranil Ghosh is the founder and host of Open Spectrum and a Radiology Technologist at AIIMS Kalyani.</p>
+            <p>He created Open Spectrum to bring science, healthcare, and important social questions to a wider audience through patient, accessible conversations with people who know their subjects deeply.</p>
+            <a href="https://www.instagram.com/rudra_nil15/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent hover:text-primary transition-colors">
+              Follow Rudranil on Instagram <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="reveal-up lg:col-span-5 lg:pl-8 lg:hairline-l space-y-5">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted">Production &amp; Editing</div>
+              <p class="font-serif text-xl text-primary mt-1">Debajit Dutta</p>
+              <p class="font-mono text-xs text-muted mt-1">Producer &amp; Editor</p>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">Open Spectrum is an independent project. Editorial conversations are hosted by Rudranil Ghosh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         06 / OPEN SPECTRUM STUDIO
+         ========================================================================== -->
+    <section id="studio" class="py-16 sm:py-24 bg-secondary/50 hairline-t">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-5">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-accent">06 / Where we meet</span>
+            <h2 class="font-serif font-light text-3xl sm:text-5xl mt-2 tracking-tight">Open Spectrum Studio</h2>
+            <p class="mt-4 text-sm sm:text-base text-secondary font-light leading-relaxed">
+              2nd floor, above Ghosh Diagnostic Centre.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <iframe
+              title="Map showing Ghosh Diagnostic Centre, where Open Spectrum Studio is located"
+              src="https://www.google.com/maps?output=embed&q=%2Fg%2F11xd7mf9j&z=17"
+              width="600"
+              height="380"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+              class="w-full aspect-[16/10] border border-hairline"
+            ></iframe>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+              <a href="https://share.google/5no15KaGtcb2XlgLa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-accent text-white text-xs font-mono uppercase tracking-widest hover:opacity-90 transition-opacity">
+                Open exact location in Maps ↗
+              </a>
+              <a href="https://www.instagram.com/rudra_nil15/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-muted hover:text-accent transition-colors">
+                @rudra_nil15 on Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================== 
+         07 / OPEN SPECTRUM ON SOCIAL
+         ========================================================================== -->
+    <section id="social" class="py-16 sm:py-20 hairline-t">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up mb-8">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-accent">07 / Stay connected</span>
+          <h2 class="font-serif font-light text-3xl sm:text-4xl mt-2 tracking-tight">Follow Open Spectrum</h2>
+          <p class="mt-3 text-sm text-secondary font-light leading-relaxed">Official social pages will be linked here when they are ready.</p>
+        </div>
+        <div id="social-links" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <p class="mt-4 font-mono text-[10px] text-muted">Add or update these URLs in <code>src/data/social-links.json</code>.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         08 / CORRESPONDENCE & GUEST DESK
+         ========================================================================== -->
+    <section id="correspondence" class="py-16 sm:py-24 hairline-t">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-accent">08 / Editorial Desk</span>
+            <h2 class="font-serif font-light text-3xl sm:text-5xl mt-2 tracking-tight leading-tight">
+              Propose a conversation or nominate a scholar.
+            </h2>
+            <p class="text-sm sm:text-base text-secondary font-light leading-relaxed mt-4 max-w-xl">
+              We welcome inquiries from faculty members, independent researchers, medical practitioners, and students nominating mentors across Bengal and beyond.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-center gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="openPitchModal('guest')" class="px-5 py-2.5 rounded-full bg-accent text-white text-xs font-mono uppercase tracking-widest hover:opacity-90 transition-opacity">
+                Compose Inquiry
+              </button>
+              <button onclick="copyDeskEmail()" class="px-4 py-2.5 rounded-full border border-hairline bg-primary hover:border-strong text-xs font-mono text-secondary hover:text-primary transition-colors">
+                Copy Email
+              </button>
+            </div>
+            <a href="mailto:openspectrum.manager@gmail.com" class="font-mono text-xs text-muted hover:text-accent transition-colors">
+              openspectrum.manager@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       MINIMALIST FOOTER
+       ========================================================================== -->
+  <footer class="hairline-t py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-muted">
+      <div>
+        <span class="text-primary">Open Spectrum</span> — Founded &amp; hosted by Rudranil Ghosh
+        <span class="block mt-1 text-[10px] text-muted">Produced &amp; edited by Debajit Dutta</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href="/guests/" class="hover:text-primary transition-colors">Upcoming guests</a>
+        <a href="/episodes/" class="hover:text-primary transition-colors">Episodes</a>
+        <a href="#gallery" class="hover:text-primary transition-colors">Gallery</a>
+        <a href="#social" class="hover:text-primary transition-colors">Social</a>
+        <a href="https://www.instagram.com/rudra_nil15/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">Instagram ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MINIMALIST INQUIRY & NOMINATION MODAL
+       ========================================================================== -->
+  <div id="pitch-modal-backdrop" class="modal-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closePitchModal()">
+    <div class="w-full max-w-xl bg-primary border border-hairline overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="p-6 hairline-b flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-accent">Editorial Correspondence</span>
+          <h3 id="pitch-modal-title" class="font-serif text-2xl mt-0.5">Propose a Conversation</h3>
+        </div>
+        <button onclick="closePitchModal()" aria-label="Close Modal" class="font-mono text-xs text-muted hover:text-primary">ESC</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div class="flex gap-4 hairline-b pb-3 text-xs font-mono">
+          <button type="button" id="tab-guest" onclick="switchPitchMode('guest')" class="text-primary border-b border-strong pb-1">As Prospective Guest</button>
+          <button type="button" id="tab-nominate" onclick="switchPitchMode('nominate')" class="text-muted hover:text-primary pb-1">Nominate a Scholar</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Name &amp; Title</label>
+            <input id="pitch-name" type="text" placeholder="Prof. Ananya Sen" class="w-full px-3 py-2 border border-hairline bg-elevated text-sm focus:outline-none focus:border-strong" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Institution / Clinic</label>
+            <input id="pitch-org" type="text" placeholder="University of Kalyani" class="w-full px-3 py-2 border border-hairline bg-elevated text-sm focus:outline-none focus:border-strong" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Language Register</label>
+            <select id="pitch-lang" class="w-full px-3 py-2 border border-hairline bg-elevated text-sm focus:outline-none focus:border-strong">
+              <option value="Mixed বাংলা-English">Mixed বাংলা-English</option>
+              <option value="Bengali (বাংলা)">Bengali (বাংলা)</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Return Email</label>
+            <input id="pitch-email" type="email" placeholder="name@institution.edu" class="w-full px-3 py-2 border border-hairline bg-elevated text-sm focus:outline-none focus:border-strong" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Subject of Inquiry</label>
+          <textarea id="pitch-topic" rows="3" placeholder="Core questions, research area, or clinical reflections..." class="w-full px-3 py-2 border border-hairline bg-elevated text-sm focus:outline-none focus:border-strong"></textarea>
+        </div>
+
+        <pre id="pitch-preview-box" class="p-3 bg-secondary border border-hairline font-mono text-[11px] text-secondary whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+
+      <div class="p-5 hairline-t flex items-center justify-between gap-3">
+        <button type="button" onclick="copyFormattedPitch()" class="font-mono text-xs text-secondary hover:text-primary">
+          Copy Brief
+        </button>
+        <a id="pitch-mailto-link" href="mailto:openspectrum.manager@gmail.com" class="px-5 py-2 rounded-full bg-accent text-white font-mono text-xs uppercase tracking-wider hover:opacity-90">
+          Send via Email →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Toast -->
+  <div id="toast" class="fixed top-20 right-6 z-50 px-3.5 py-2 border border-strong bg-primary text-primary font-mono text-[11px] opacity-0 pointer-events-none transition-all duration-300">
+    Copied
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

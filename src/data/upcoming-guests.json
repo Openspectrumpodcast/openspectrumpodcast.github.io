@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "dr-shiladitya-chakraborty",
+    "name": "Dr. Shiladitya Chakraborty",
+    "field": "Food rights, social justice & public accountability",
+    "bio": "Dr. Chakraborty's research explores the politics of hunger and the right to food in India, corruption during the COVID-19 pandemic, and custodial torture and policing. His upcoming conversation will make these urgent issues accessible to students and the wider public.",
+    "topics": [
+      "Hunger and the right to food in India",
+      "Corruption during the COVID-19 pandemic",
+      "Custodial torture, policing & accountability"
+    ],
+    "image": ""
+  },
+  {
+    "slug": "dr-lahiri",
+    "name": "Dr. Lahiri",
+    "field": "Environmental & ecological sciences",
+    "bio": "Dr. Lahiri is an academic and researcher whose work and dedication center on environmental and ecological sciences. The planned conversation will explore how research can deepen public understanding and help inspire a more sustainable society.",
+    "topics": [
+      "Environmental and ecological sciences",
+      "Research, ecology & sustainability"
+    ],
+    "image": ""
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "fields": [
+    "Science & healthcare",
+    "Education & learning",
+    "Environment & everyday life",
+    "Public accountability"
+  ],
+  "questions": [
+    {
+      "field": "Education",
+      "text": "If exams measure recall, where do we measure curiosity, judgment, and the ability to keep learning?"
+    },
+    {
+      "field": "Education",
+      "text": "When a student leaves school without the tools to question a claim, who has failed them: the student, the curriculum, or the system around it?"
+    },
+    {
+      "field": "Science",
+      "text": "When a study reaches the headlines, what uncertainty gets lost between the research and the public?"
+    },
+    {
+      "field": "Healthcare",
+      "text": "What should a patient be able to ask when they are told to trust a diagnosis?"
+    },
+    {
+      "field": "Accountability",
+      "text": "When public money fails to reach a school or clinic, what evidence helps citizens find where it went?"
+    },
+    {
+      "field": "Accountability",
+      "text": "How do we challenge corruption without letting party loyalty or partisan spin replace evidence?"
+    }
+  ],
+  "quotes": [
+    "A strong conversation begins with a source, not a slogan.",
+    "Ask sharply. Verify carefully. Leave room to be surprised.",
+    "Education should leave people better able to question the world, not just pass through it.",
+    "Accountability is a public responsibility, not a party position."
+  ]
+}
