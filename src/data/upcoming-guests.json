@@ -2,24 +2,29 @@
   {
     "slug": "dr-shiladitya-chakraborty",
     "name": "Dr. Shiladitya Chakraborty",
-    "field": "Food rights, social justice & public accountability",
-    "bio": "Dr. Chakraborty's research explores the politics of hunger and the right to food in India, corruption during the COVID-19 pandemic, and custodial torture and policing. His upcoming conversation will make these urgent issues accessible to students and the wider public.",
+    "field": "Professor, Dept. of Political Science · University of Kalyani",
+    "bio": "Professor in the Department of Political Science at the University of Kalyani with over 21 years of teaching experience, Dr. Chakraborty specializes in Indian Administration, Public Policy, Public Administration Theory, Human Rights, and Indian Knowledge Systems. His upcoming conversation explores the politics of hunger and the right to food in India, corruption during the COVID-19 pandemic, and custodial torture and policing.",
     "topics": [
       "Hunger and the right to food in India",
       "Corruption during the COVID-19 pandemic",
-      "Custodial torture, policing & accountability"
+      "Custodial torture, policing & accountability",
+      "Public policy, administration & human rights"
     ],
-    "image": ""
+    "image": "/images/dr-shiladitya-chakraborty.png",
+    "profileUrl": "https://klyuniv.ac.in/professors/shiladitya-chakraborty/"
   },
   {
     "slug": "dr-lahiri",
-    "name": "Dr. Lahiri",
-    "field": "Environmental & ecological sciences",
-    "bio": "Dr. Lahiri is an academic and researcher whose work and dedication center on environmental and ecological sciences. The planned conversation will explore how research can deepen public understanding and help inspire a more sustainable society.",
+    "name": "Dr. Susmita Lahiri",
+    "field": "Associate Professor, Dept. of Ecological Studies · University of Kalyani",
+    "bio": "Associate Professor in the Department of Ecological Studies (International Centre for Ecological Engineering) at the University of Kalyani, Dr. Susmita Lahiri holds an M.Sc. and Ph.D. Her research centers on eco-engineering and nutrient recovery, constructed wetlands and green wastewater treatment technologies, sewage-fed aquaculture, climate change impacts on Indian aquaculture, and microbial eco-attenuation in polluted water bodies.",
     "topics": [
-      "Environmental and ecological sciences",
-      "Research, ecology & sustainability"
+      "Eco-engineering & nutrient recovery",
+      "Green technologies for water & wastewater",
+      "Climate change & aquaculture in India",
+      "Ecological sciences & sustainability"
     ],
-    "image": ""
+    "image": "/images/dr-susmita-lahiri.jpg",
+    "profileUrl": "https://klyuniv.ac.in/professors/susmita-lahiri/"
   }
 ]

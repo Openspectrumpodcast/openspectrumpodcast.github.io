@@ -32,10 +32,23 @@ if (menuButton) {
 }
 
 if (themeButton && themeLabel) {
-  themeButton.addEventListener('click', () => {
-    const isNoir = document.documentElement.getAttribute('data-theme') !== 'noir';
+  const applySubpageTheme = (theme) => {
+    const isNoir = theme === 'noir';
     document.documentElement.setAttribute('data-theme', isNoir ? 'noir' : '');
     themeLabel.textContent = isNoir ? 'Noir' : 'Paper';
+    try {
+      localStorage.setItem('open-spectrum-theme', isNoir ? 'noir' : 'paper');
+    } catch {}
+  };
+
+  try {
+    const savedTheme = localStorage.getItem('open-spectrum-theme');
+    if (savedTheme === 'noir' || savedTheme === 'paper') applySubpageTheme(savedTheme);
+  } catch {}
+
+  themeButton.addEventListener('click', () => {
+    const nextTheme = document.documentElement.getAttribute('data-theme') === 'noir' ? 'paper' : 'noir';
+    applySubpageTheme(nextTheme);
   });
 }
 

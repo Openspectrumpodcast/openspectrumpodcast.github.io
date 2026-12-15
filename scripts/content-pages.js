@@ -105,6 +105,8 @@ function footer() {
           <a href="/episodes/" class="hover:text-primary">Episodes</a>
           <a href="/#social" class="hover:text-primary">Social</a>
           <a href="/#studio" class="hover:text-primary">Studio</a>
+          <a href="https://www.instagram.com/openspectrum.podcast/" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Instagram ↗</a>
+          <a href="https://www.youtube.com/@rudracasts" target="_blank" rel="noopener noreferrer" class="hover:text-primary">YouTube ↗</a>
         </nav>
       </div>
     </footer>
@@ -162,26 +164,34 @@ function emptyState(title, message) {
 
 function guestCard(guest) {
   const image = guest.image
-    ? `<img src="${escapeHtml(publicUrl(guest.image))}" alt="Portrait of ${escapeHtml(guest.name)}" class="h-full w-full object-cover" loading="lazy" />`
+    ? `<img src="${escapeHtml(publicUrl(guest.image))}" alt="Portrait of ${escapeHtml(guest.name)}" class="h-full w-full object-cover object-top" loading="lazy" />`
     : `<span class="font-serif text-5xl text-accent" aria-hidden="true">${escapeHtml(initials(guest.name))}</span>`;
   const topics = Array.isArray(guest.topics) ? guest.topics : [];
+  const profileUrl = /^https?:\/\//i.test(String(guest.profileUrl || '').trim())
+    ? String(guest.profileUrl).trim()
+    : '';
 
   return `
-    <a href="/guests/${escapeHtml(guest.slug)}/" class="group grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 py-8 sm:py-10 hairline-b">
-      <div class="sm:col-span-3">
+    <article class="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 py-8 sm:py-10 hairline-b">
+      <a href="/guests/${escapeHtml(guest.slug)}/" class="sm:col-span-3">
         <div class="guest-portrait aspect-[4/3] flex items-center justify-center overflow-hidden border border-hairline">${image}</div>
-      </div>
+      </a>
       <div class="sm:col-span-9">
         <div class="flex flex-wrap items-center gap-3 mb-3">
           <span class="font-mono text-[10px] uppercase tracking-widest text-accent">Upcoming guest</span>
           ${guest.field ? `<span class="font-mono text-[10px] uppercase tracking-widest text-muted">${escapeHtml(guest.field)}</span>` : ''}
         </div>
-        <h2 class="font-serif text-2xl sm:text-3xl text-primary group-hover:text-accent transition-colors">${escapeHtml(guest.name)}</h2>
+        <h2 class="font-serif text-2xl sm:text-3xl text-primary">
+          <a href="/guests/${escapeHtml(guest.slug)}/" class="hover:text-accent transition-colors">${escapeHtml(guest.name)}</a>
+        </h2>
         <p class="max-w-3xl mt-3 text-sm sm:text-base text-secondary font-light leading-relaxed">${escapeHtml(guest.bio)}</p>
         ${topics.length ? `<ul class="mt-5 flex flex-wrap gap-2">${topics.map((topic) => `<li class="rounded-full border border-hairline px-3 py-1 font-mono text-[10px] text-secondary">${escapeHtml(topic)}</li>`).join('')}</ul>` : ''}
-        <span class="inline-block mt-5 font-mono text-[10px] uppercase tracking-widest text-accent">Guest profile →</span>
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href="/guests/${escapeHtml(guest.slug)}/" class="inline-block font-mono text-[10px] uppercase tracking-widest text-accent hover:text-primary transition-colors">Guest profile →</a>
+          ${profileUrl ? `<a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block font-mono text-[10px] uppercase tracking-widest text-secondary hover:text-primary transition-colors">University profile ↗</a>` : ''}
+        </div>
       </div>
-    </a>
+    </article>
   `;
 }
 
@@ -259,8 +269,11 @@ export function renderEpisodesPage(entries, assets) {
 export function renderGuestPage(guest, assets) {
   const slug = contentSlug(guest, 'name');
   const topics = Array.isArray(guest.topics) ? guest.topics : [];
+  const profileUrl = /^https?:\/\//i.test(String(guest.profileUrl || '').trim())
+    ? String(guest.profileUrl).trim()
+    : '';
   const image = guest.image
-    ? `<img src="${escapeHtml(publicUrl(guest.image))}" alt="Portrait of ${escapeHtml(guest.name)}" class="h-full w-full object-cover" />`
+    ? `<img src="${escapeHtml(publicUrl(guest.image))}" alt="Portrait of ${escapeHtml(guest.name)}" class="h-full w-full object-cover object-top" />`
     : `<span class="font-serif text-7xl text-accent" aria-hidden="true">${escapeHtml(initials(guest.name))}</span>`;
   const content = `
     <section class="py-12 sm:py-20">
@@ -275,6 +288,13 @@ export function renderGuestPage(guest, assets) {
             ${guest.field ? `<p class="font-mono text-[10px] uppercase tracking-widest text-muted mt-3">${escapeHtml(guest.field)}</p>` : ''}
             <h1 class="font-serif font-light text-4xl sm:text-6xl text-primary mt-2">${escapeHtml(guest.name)}</h1>
             <p class="max-w-3xl mt-6 text-base sm:text-lg text-secondary font-light leading-relaxed">${escapeHtml(guest.bio)}</p>
+            ${profileUrl ? `
+              <div class="mt-6">
+                <a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent hover:text-primary transition-colors">
+                  University faculty profile ↗
+                </a>
+              </div>
+            ` : ''}
             ${topics.length ? `
               <div class="mt-10">
                 <h2 class="font-mono text-[10px] uppercase tracking-widest text-muted mb-4">Conversation themes</h2>

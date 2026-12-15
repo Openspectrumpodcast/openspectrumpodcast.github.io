@@ -5,9 +5,11 @@ import EDITORIAL_CONTENT from './data/editorial-content.json';
 import SOCIAL_LINKS from './data/social-links.json';
 import { slugify } from './slug.js';
 
+const STUDIO_ADDRESS = 'Open Spectrum Studio, 2nd Floor, above Ghosh Diagnostic Centre, Jogpur Rd, Anulia, Ranaghat, Nadia, West Bengal 741201, India';
 let currentTheme = 'paper';
 let pitchMode = 'guest';
 let toastTimer = null;
+let lightboxIndex = 0;
 let scrollVelocity = 0;
 let lastScrollY = window.scrollY;
 let pointerX = 0.5;
@@ -15,12 +17,26 @@ let pointerActive = false;
 let phase = 0;
 let frequency = 432;
 
-function toggleTheme() {
-  currentTheme = currentTheme === 'paper' ? 'noir' : 'paper';
+function applyTheme(theme, notify = false) {
+  currentTheme = theme === 'noir' ? 'noir' : 'paper';
   document.documentElement.setAttribute('data-theme', currentTheme === 'noir' ? 'noir' : '');
   document.getElementById('theme-label').textContent = currentTheme === 'paper' ? 'Paper' : 'Noir';
-  showToast(`Theme: ${currentTheme === 'paper' ? 'Warm Archival Paper' : 'Terminal Noir'}`);
+  try {
+    localStorage.setItem('open-spectrum-theme', currentTheme);
+  } catch {}
+  if (notify) {
+    showToast(`Theme: ${currentTheme === 'paper' ? 'Warm Archival Paper' : 'Terminal Noir'}`);
+  }
 }
+
+function toggleTheme() {
+  applyTheme(currentTheme === 'paper' ? 'noir' : 'paper', true);
+}
+
+try {
+  const savedTheme = localStorage.getItem('open-spectrum-theme');
+  if (savedTheme === 'noir' || savedTheme === 'paper') applyTheme(savedTheme, false);
+} catch {}
 
 document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
 
@@ -170,8 +186,11 @@ function renderUpcomingGuests() {
     const slug = guest.slug || slugify(guest.name);
     const bio = guest.bio.length > 180 ? `${guest.bio.slice(0, 177).trimEnd()}…` : guest.bio;
     const portrait = guest.image
-      ? `<img src="${escapeHtml(guest.image)}" alt="Portrait of ${escapeHtml(guest.name)}" class="h-full w-full object-cover" loading="lazy" />`
+      ? `<img src="${escapeHtml(guest.image)}" alt="Portrait of ${escapeHtml(guest.name)}" class="h-full w-full object-cover object-top" loading="lazy" />`
       : `<span class="font-serif text-5xl text-accent" aria-hidden="true">${escapeHtml(initials)}</span>`;
+    const profileUrl = /^https?:\/\//i.test(String(guest.profileUrl || '').trim())
+      ? String(guest.profileUrl).trim()
+      : '';
 
     return `
       <article class="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-7 py-6 sm:py-8 hairline-b">
@@ -189,7 +208,10 @@ function renderUpcomingGuests() {
             <a href="/guests/${escapeHtml(slug)}/" class="hover:text-accent transition-colors">${escapeHtml(guest.name)}</a>
           </h3>
           <p class="max-w-3xl mt-3 text-sm text-secondary font-light leading-relaxed">${escapeHtml(bio)}</p>
-          <a href="/guests/${escapeHtml(slug)}/" class="inline-block mt-4 font-mono text-[10px] uppercase tracking-widest text-accent">Read guest profile →</a>
+          <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href="/guests/${escapeHtml(slug)}/" class="inline-block font-mono text-[10px] uppercase tracking-widest text-accent hover:text-primary transition-colors">Read guest profile →</a>
+            ${profileUrl ? `<a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block font-mono text-[10px] uppercase tracking-widest text-secondary hover:text-primary transition-colors">University profile ↗</a>` : ''}
+          </div>
         </div>
       </article>
     `;
@@ -289,17 +311,54 @@ function renderGallery() {
     return;
   }
 
-  gallery.innerHTML = GALLERY_ITEMS.map((item) => `
+  gallery.innerHTML = GALLERY_ITEMS.map((item, index) => `
     <figure class="group">
-      <div class="aspect-[4/3] overflow-hidden bg-secondary">
-        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
-      </div>
+      <button type="button" data-gallery-index="${index}" aria-label="View full photo: ${escapeHtml(item.caption)}" class="block w-full text-left focus:outline-none">
+        <div class="relative aspect-[4/3] overflow-hidden bg-secondary border border-hairline">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
+          <span class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 bg-primary/90 border border-hairline font-mono text-[10px] uppercase tracking-widest text-primary opacity-0 group-hover:opacity-100 transition-opacity">View</span>
+        </div>
+      </button>
       <figcaption class="pt-3">
         <div class="font-serif text-lg text-primary">${escapeHtml(item.caption)}</div>
         ${item.credit ? `<div class="mt-1 font-mono text-[10px] text-muted">${escapeHtml(item.credit)}</div>` : ''}
       </figcaption>
     </figure>
   `).join('');
+
+  gallery.querySelectorAll('[data-gallery-index]').forEach((button) => {
+    button.addEventListener('click', () => {
+      openLightbox(Number(button.getAttribute('data-gallery-index')));
+    });
+  });
+}
+
+function renderLightbox() {
+  if (!GALLERY_ITEMS.length) return;
+  const item = GALLERY_ITEMS[lightboxIndex];
+  document.getElementById('lightbox-counter').textContent =
+    `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(GALLERY_ITEMS.length).padStart(2, '0')}`;
+  const img = document.getElementById('lightbox-image');
+  img.src = item.image;
+  img.alt = item.alt;
+  document.getElementById('lightbox-caption').textContent = item.caption || '';
+  document.getElementById('lightbox-credit').textContent = item.credit || '';
+}
+
+function openLightbox(index) {
+  if (!GALLERY_ITEMS.length) return;
+  lightboxIndex = ((index % GALLERY_ITEMS.length) + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+  renderLightbox();
+  document.getElementById('gallery-lightbox').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('gallery-lightbox').classList.remove('open');
+}
+
+function stepLightbox(delta) {
+  if (!GALLERY_ITEMS.length) return;
+  openLightbox(lightboxIndex + delta);
 }
 
 function openPitchModal(mode = 'guest') {
@@ -393,6 +452,16 @@ async function copyDeskEmail() {
   }
 }
 
+async function copyStudioAddress() {
+  try {
+    await copyText(STUDIO_ADDRESS);
+    showToast('Studio address copied');
+  } catch (error) {
+    console.error('Could not copy the studio address:', error);
+    showToast('Could not copy the studio address.');
+  }
+}
+
 function showToast(message) {
   const toast = document.getElementById('toast');
   toast.textContent = message;
@@ -401,11 +470,26 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2200);
 }
 
+document.getElementById('copy-address-btn').addEventListener('click', copyStudioAddress);
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+document.getElementById('lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+document.getElementById('lightbox-next').addEventListener('click', () => stepLightbox(1));
+document.getElementById('gallery-lightbox').addEventListener('click', (event) => {
+  if (event.target === event.currentTarget) closeLightbox();
+});
+
 document.addEventListener('keydown', (event) => {
   const tag = document.activeElement.tagName.toLowerCase();
+  const lightboxOpen = document.getElementById('gallery-lightbox').classList.contains('open');
   if (event.key === 'Escape') {
     closePitchModal();
+    closeLightbox();
     setMobileMenuOpen(false);
+  }
+  if (lightboxOpen) {
+    if (event.key === 'ArrowLeft') stepLightbox(-1);
+    if (event.key === 'ArrowRight') stepLightbox(1);
+    return;
   }
   if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
   if (event.key.toLowerCase() === 't') toggleTheme();

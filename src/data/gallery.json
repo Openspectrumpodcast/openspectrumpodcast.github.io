@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "image": "/images/studio-setup-wide.jpeg",
+    "alt": "Wide view of the Open Spectrum Studio showing the wooden recording table, dual microphones on boom arms, two chairs, and framed wall prints",
+    "caption": "Inside Open Spectrum Studio",
+    "credit": "Open Spectrum Studio · 2nd floor, above Ghosh Diagnostic Centre"
+  },
+  {
+    "image": "/images/studio-microphones.jpeg",
+    "alt": "Front view across the wooden recording table with two boom-mounted studio microphones facing each other",
+    "caption": "Across the table, ready to record",
+    "credit": "Dual-microphone setup for long-form conversations"
+  },
+  {
+    "image": "/images/studio-desk-angle.jpeg",
+    "alt": "Angled perspective of the recording desk with warm wall sconce lighting and studio microphones",
+    "caption": "Warm light and quiet focus",
+    "credit": "Open Spectrum Studio"
+  },
+  {
+    "image": "/images/studio-wall-frames.jpeg",
+    "alt": "Framed bridge painting, host portrait print, and typography posters hanging on the studio wall",
+    "caption": "Details on the studio wall",
+    "credit": "Open Spectrum Studio"
+  }
+]
