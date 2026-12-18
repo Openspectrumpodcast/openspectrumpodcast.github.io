@@ -174,6 +174,13 @@ function escapeHtml(value) {
   })[character]);
 }
 
+function safeAssetUrl(value) {
+  const url = String(value || '').trim();
+  if (!url) return '';
+  if (/^(\/(?!\/)|https?:\/\/)/i.test(url)) return url;
+  return '';
+}
+
 function renderUpcomingGuests() {
   const container = document.getElementById('upcoming-guests');
   if (UPCOMING_GUESTS.length === 0) {
@@ -185,8 +192,9 @@ function renderUpcomingGuests() {
     const initials = guest.name.split(/\s+/).slice(-2).map((part) => part[0]).join('');
     const slug = guest.slug || slugify(guest.name);
     const bio = guest.bio.length > 180 ? `${guest.bio.slice(0, 177).trimEnd()}…` : guest.bio;
-    const portrait = guest.image
-      ? `<img src="${escapeHtml(guest.image)}" alt="Portrait of ${escapeHtml(guest.name)}" class="h-full w-full object-cover object-top" loading="lazy" />`
+    const imageSrc = safeAssetUrl(guest.image);
+    const portrait = imageSrc
+      ? `<img src="${escapeHtml(imageSrc)}" alt="Portrait of ${escapeHtml(guest.name)}" class="h-full w-full object-cover object-top" loading="lazy" />`
       : `<span class="font-serif text-5xl text-accent" aria-hidden="true">${escapeHtml(initials)}</span>`;
     const profileUrl = /^https?:\/\//i.test(String(guest.profileUrl || '').trim())
       ? String(guest.profileUrl).trim()
@@ -261,12 +269,14 @@ function renderEditorialContent() {
     <span class="rounded-full border border-hairline px-3 py-2 font-mono text-[10px] text-secondary">${escapeHtml(field)}</span>
   `).join('');
 
-  questions.innerHTML = EDITORIAL_CONTENT.questions.map((item, index) => `
-    <article class="border-t border-hairline py-4">
-      <div class="font-mono text-[10px] uppercase tracking-widest text-accent">${String(index + 1).padStart(2, '0')} / ${escapeHtml(item.field)}</div>
-      <p class="font-serif text-lg sm:text-xl text-primary mt-2 leading-snug">${escapeHtml(item.text)}</p>
-    </article>
-  `).join('');
+  if (questions) {
+    questions.innerHTML = EDITORIAL_CONTENT.questions.map((item, index) => `
+      <article class="border-t border-hairline py-4">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-accent">${String(index + 1).padStart(2, '0')} / ${escapeHtml(item.field)}</div>
+        <p class="font-serif text-lg sm:text-xl text-primary mt-2 leading-snug">${escapeHtml(item.text)}</p>
+      </article>
+    `).join('');
+  }
 
   quotes.innerHTML = EDITORIAL_CONTENT.quotes.map((quote) => `
     <blockquote class="border-l border-accent pl-4 py-1">
@@ -470,6 +480,16 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2200);
 }
 
+document.getElementById('header-pitch-btn').addEventListener('click', () => openPitchModal('guest'));
+document.getElementById('compose-inquiry-btn').addEventListener('click', () => openPitchModal('guest'));
+document.getElementById('copy-email-btn').addEventListener('click', copyDeskEmail);
+document.getElementById('pitch-modal-close').addEventListener('click', closePitchModal);
+document.getElementById('tab-guest').addEventListener('click', () => switchPitchMode('guest'));
+document.getElementById('tab-nominate').addEventListener('click', () => switchPitchMode('nominate'));
+document.getElementById('copy-pitch-btn').addEventListener('click', copyFormattedPitch);
+document.getElementById('pitch-modal-backdrop').addEventListener('click', (event) => {
+  if (event.target === event.currentTarget) closePitchModal();
+});
 document.getElementById('copy-address-btn').addEventListener('click', copyStudioAddress);
 document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
 document.getElementById('lightbox-prev').addEventListener('click', () => stepLightbox(-1));
@@ -518,13 +538,6 @@ document.querySelectorAll('.mobile-navigation-link').forEach((link) => {
 window.addEventListener('resize', () => {
   resizeCanvas();
   if (window.matchMedia('(min-width: 1024px)').matches) setMobileMenuOpen(false);
-});
-Object.assign(window, {
-  openPitchModal,
-  closePitchModal,
-  switchPitchMode,
-  copyFormattedPitch,
-  copyDeskEmail
 });
 
 renderUpcomingGuests();

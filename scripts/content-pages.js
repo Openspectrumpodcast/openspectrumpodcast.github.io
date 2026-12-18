@@ -1,7 +1,8 @@
 import { contentSlug } from '../src/slug.js';
 
-const SITE_URL = 'https://openspectrum.github.io';
+export const SITE_URL = 'https://openspectrumpodcast.github.io';
 const SOCIAL_IMAGE = `${SITE_URL}/images/open-spectrum-social.png`;
+const CSP_POLICY = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com https://maps.google.com; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -14,9 +15,16 @@ function escapeHtml(value) {
 }
 
 function publicUrl(value) {
-  if (!value) return '';
-  if (/^https?:\/\//i.test(value)) return value;
-  return `/${String(value).replace(/^\/+/, '')}`;
+  const url = String(value || '').trim();
+  if (!url) return '';
+  if (/^https?:\/\//i.test(url)) return url;
+  if (/^\/\//.test(url)) return '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return '';
+  return `/${url.replace(/^\/+/, '')}`;
+}
+
+function serializeJsonLd(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
 function initials(name) {
@@ -113,18 +121,22 @@ function footer() {
   `;
 }
 
-function page({ title, description, path, content, stylesheet, script }) {
+function page({ title, description, path, content, stylesheet, script, jsonLd, robots = 'index, follow, max-image-preview:large' }) {
   const canonical = `${SITE_URL}${path}`;
   const stylesheetTag = stylesheet ? `<link rel="stylesheet" href="${escapeHtml(stylesheet)}" />` : '';
   const scriptTag = script ? `<script type="module" src="${escapeHtml(script)}"></script>` : '';
+  const jsonLdTag = jsonLd ? `<script type="application/ld+json">${serializeJsonLd(jsonLd)}</script>` : '';
 
   return `<!doctype html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="${escapeHtml(CSP_POLICY)}" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>${escapeHtml(title)} | Open Spectrum</title>
   <meta name="description" content="${escapeHtml(description)}" />
+  <meta name="robots" content="${escapeHtml(robots)}" />
   <meta name="theme-color" content="#F8F6F1" />
   <link rel="canonical" href="${escapeHtml(canonical)}" />
   <meta property="og:type" content="website" />
@@ -135,6 +147,7 @@ function page({ title, description, path, content, stylesheet, script }) {
   <meta property="og:image" content="${SOCIAL_IMAGE}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  ${jsonLdTag}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
@@ -234,6 +247,13 @@ export function renderGuestsPage(entries, assets) {
     description: 'Meet the upcoming guests of Open Spectrum and explore their work and conversation topics.',
     path: '/guests/',
     content,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Upcoming guests | Open Spectrum',
+      url: `${SITE_URL}/guests/`,
+      description: 'Meet the upcoming guests of Open Spectrum and explore their work and conversation topics.'
+    },
     ...assets
   });
 }
@@ -262,6 +282,13 @@ export function renderEpisodesPage(entries, assets) {
     description: 'Listen to Open Spectrum conversations and explore episode notes.',
     path: '/episodes/',
     content,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Episodes | Open Spectrum',
+      url: `${SITE_URL}/episodes/`,
+      description: 'Listen to Open Spectrum conversations and explore episode notes.'
+    },
     ...assets
   });
 }
@@ -315,6 +342,28 @@ export function renderGuestPage(guest, assets) {
     description: guest.bio,
     path: `/guests/${slug}/`,
     content,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          name: guest.name,
+          description: guest.bio,
+          ...(guest.field ? { jobTitle: guest.field } : {}),
+          ...(guest.image ? { image: `${SITE_URL}${publicUrl(guest.image)}` } : {}),
+          ...(profileUrl ? { sameAs: [profileUrl] } : {}),
+          url: `${SITE_URL}/guests/${slug}/`
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Open Spectrum', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Upcoming guests', item: `${SITE_URL}/guests/` },
+            { '@type': 'ListItem', position: 3, name: guest.name, item: `${SITE_URL}/guests/${slug}/` }
+          ]
+        }
+      ]
+    },
     ...assets
   });
 }
@@ -347,6 +396,28 @@ export function renderEpisodePage(episode, index, assets) {
     description: episode.summary,
     path: `/episodes/${slug}/`,
     content,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'PodcastEpisode',
+          name: episode.title,
+          description: episode.summary,
+          episodeNumber: index + 1,
+          ...(episode.date ? { datePublished: episode.date } : {}),
+          partOfSeries: { '@type': 'PodcastSeries', name: 'Open Spectrum', url: `${SITE_URL}/` },
+          url: `${SITE_URL}/episodes/${slug}/`
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Open Spectrum', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Episodes', item: `${SITE_URL}/episodes/` },
+            { '@type': 'ListItem', position: 3, name: episode.title, item: `${SITE_URL}/episodes/${slug}/` }
+          ]
+        }
+      ]
+    },
     ...assets
   });
 }
@@ -369,6 +440,7 @@ export function renderNotFound(type, assets) {
     description: 'This Open Spectrum page could not be found.',
     path: collectionPath,
     content,
+    robots: 'noindex, nofollow',
     ...assets
   });
 }
