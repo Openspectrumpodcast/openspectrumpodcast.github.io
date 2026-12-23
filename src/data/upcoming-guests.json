@@ -26,5 +26,19 @@
     ],
     "image": "/images/dr-susmita-lahiri.jpg",
     "profileUrl": "https://klyuniv.ac.in/professors/susmita-lahiri/"
+  },
+  {
+    "slug": "dr-partha-chakrabarti",
+    "name": "Dr. Partha Chakrabarti",
+    "field": "Professor, Cell Biology & Immunology · John C. Martin Centre for Liver Research & Innovations (JCMLRI), Kolkata",
+    "bio": "Physician-scientist and Professor at the John C. Martin Centre for Liver Research and Innovations (JCMLRI), Kolkata, India. Dr. Chakrabarti holds an MBBS (Calcutta Medical College), MD in Biochemistry (Banaras Hindu University), and PhD in Cell and Molecular Biology (Boston University School of Medicine). His research examines the molecular basis of metabolism, diabetes, obesity, and fatty liver disease (NAFLD/MASLD), including lipid metabolism, insulin signaling, and metabolic inflammation.",
+    "topics": [
+      "Metabolism & diabetes",
+      "Obesity & lipid homeostasis",
+      "NAFLD / MASLD & liver research",
+      "Insulin signaling & metaflammation"
+    ],
+    "image": "/images/dr-partha-chakrabarti.jpg",
+    "profileUrl": "https://scholar.google.com/citations?user=89GWxJEAAAAJ&hl=en"
   }
 ]

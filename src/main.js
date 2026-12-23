@@ -188,7 +188,7 @@ function renderUpcomingGuests() {
     return;
   }
 
-  container.innerHTML = UPCOMING_GUESTS.slice(0, 2).map((guest) => {
+  container.innerHTML = UPCOMING_GUESTS.slice(0, 3).map((guest) => {
     const initials = guest.name.split(/\s+/).slice(-2).map((part) => part[0]).join('');
     const slug = guest.slug || slugify(guest.name);
     const bio = guest.bio.length > 180 ? `${guest.bio.slice(0, 177).trimEnd()}…` : guest.bio;
@@ -199,6 +199,7 @@ function renderUpcomingGuests() {
     const profileUrl = /^https?:\/\//i.test(String(guest.profileUrl || '').trim())
       ? String(guest.profileUrl).trim()
       : '';
+    const profileLabel = /scholar\.google\./i.test(profileUrl) ? 'Google Scholar' : 'University profile';
 
     return `
       <article class="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-7 py-6 sm:py-8 hairline-b">
@@ -218,7 +219,7 @@ function renderUpcomingGuests() {
           <p class="max-w-3xl mt-3 text-sm text-secondary font-light leading-relaxed">${escapeHtml(bio)}</p>
           <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
             <a href="/guests/${escapeHtml(slug)}/" class="inline-block font-mono text-[10px] uppercase tracking-widest text-accent hover:text-primary transition-colors">Read guest profile →</a>
-            ${profileUrl ? `<a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block font-mono text-[10px] uppercase tracking-widest text-secondary hover:text-primary transition-colors">University profile ↗</a>` : ''}
+            ${profileUrl ? `<a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block font-mono text-[10px] uppercase tracking-widest text-secondary hover:text-primary transition-colors">${profileLabel} ↗</a>` : ''}
           </div>
         </div>
       </article>

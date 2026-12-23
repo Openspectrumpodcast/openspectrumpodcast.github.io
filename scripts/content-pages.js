@@ -183,6 +183,7 @@ function guestCard(guest) {
   const profileUrl = /^https?:\/\//i.test(String(guest.profileUrl || '').trim())
     ? String(guest.profileUrl).trim()
     : '';
+  const profileLabel = /scholar\.google\./i.test(profileUrl) ? 'Google Scholar' : 'University profile';
 
   return `
     <article class="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 py-8 sm:py-10 hairline-b">
@@ -201,7 +202,7 @@ function guestCard(guest) {
         ${topics.length ? `<ul class="mt-5 flex flex-wrap gap-2">${topics.map((topic) => `<li class="rounded-full border border-hairline px-3 py-1 font-mono text-[10px] text-secondary">${escapeHtml(topic)}</li>`).join('')}</ul>` : ''}
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a href="/guests/${escapeHtml(guest.slug)}/" class="inline-block font-mono text-[10px] uppercase tracking-widest text-accent hover:text-primary transition-colors">Guest profile →</a>
-          ${profileUrl ? `<a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block font-mono text-[10px] uppercase tracking-widest text-secondary hover:text-primary transition-colors">University profile ↗</a>` : ''}
+          ${profileUrl ? `<a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block font-mono text-[10px] uppercase tracking-widest text-secondary hover:text-primary transition-colors">${profileLabel} ↗</a>` : ''}
         </div>
       </div>
     </article>
@@ -318,7 +319,7 @@ export function renderGuestPage(guest, assets) {
             ${profileUrl ? `
               <div class="mt-6">
                 <a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent hover:text-primary transition-colors">
-                  University faculty profile ↗
+                  ${/scholar\.google\./i.test(profileUrl) ? 'Google Scholar profile' : 'University faculty profile'} ↗
                 </a>
               </div>
             ` : ''}
